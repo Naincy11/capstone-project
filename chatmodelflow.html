@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>InsightForge Architecture</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 92%;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #60a5fa, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin: 60px 0 30px;
+            color: #7dd3fc;
+            border-left: 5px solid #38bdf8;
+            padding-left: 15px;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 24px;
+            width: 280px;
+            min-height: 170px;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .box::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 50%;
+            top: -40px;
+            right: -40px;
+        }
+
+        .box:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #38bdf8;
+            box-shadow: 0 12px 35px rgba(56, 189, 248, 0.3);
+        }
+
+        .box h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #7dd3fc;
+        }
+
+        .box p,
+        .box li {
+            color: #e2e8f0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        ul {
+            padding-left: 18px;
+            margin-top: 10px;
+        }
+
+        .arrow {
+            font-size: 40px;
+            color: #38bdf8;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 70px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .glow {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin: 5px;
+            color: #7dd3fc;
+            font-size: 13px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero p {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        @media(max-width:768px) {
+
+            .row {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <h1>🚀 InsightForge AI Assistant</h1>
+
+            <p>
+                An AI-Powered Business Intelligence & RAG-Based Conversational Assistant
+                built using <span class="glow">LangChain</span>,
+                <span class="glow">Groq LLM</span>,
+                <span class="glow">LanceDB</span>,
+                <span class="glow">Streamlit</span>,
+                and <span class="glow">HuggingFace Embeddings</span>.
+            </p>
+
+            <div style="margin-top:20px;">
+                <span class="badge">RAG System</span>
+                <span class="badge">Business Intelligence</span>
+                <span class="badge">Conversational AI</span>
+                <span class="badge">Memory Integration</span>
+                <span class="badge">Visualization Engine</span>
+            </div>
+
+        </div>
+
+        <!-- ARCHITECTURE FLOW -->
+
+        <h2 class="section-title">🔄 System Workflow</h2>
+
+        <div class="flow">
+
+            <!-- USER -->
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>👤 User Interaction</h3>
+
+                    <p>
+                        Users interact with the chatbot using natural language queries
+                        related to:
+                    </p>
+
+                    <ul>
+                        <li>Business analytics</li>
+                        <li>PDF knowledge retrieval</li>
+                        <li>Visualizations</li>
+                        <li>Sales insights</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇</div>
+
+            </div>
+
+            <!-- STREAMLIT -->
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>🖥️ Streamlit UI</h3>
+
+                    <p>
+                        Interactive web interface for:
+                    </p>
+
+                    <ul>
+                        <li>Conversational AI chat</li>
+                        <li>Visualization dashboard</li>
+                        <li>Dynamic business insights</li>
+                        <li>Real-time responses</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇</div>
+
+            </div>
+
+            <!-- AGENT -->
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>🤖 LangChain Agent</h3>
+
+                    <p>
+                        Intelligent AI agent dynamically selects the appropriate tool
+                        based on the user query.
+                    </p>
+
+                    <ul>
+                        <li>Tool orchestration</li>
+                        <li>Reasoning</li>
+                        <li>Query routing</li>
+                        <li>Memory handling</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- TOOLS -->
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>📊 BI Analytics Tool</h3>
+
+                    <ul>
+                        <li>Sales analysis</li>
+                        <li>KPI generation</li>
+                        <li>Regional insights</li>
+                        <li>Customer segmentation</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">➡</div>
+
+                <div class="box">
+                    <h3>📚 PDF RAG Tool</h3>
+
+                    <ul>
+                        <li>Semantic search</li>
+                        <li>PDF retrieval</li>
+                        <li>Knowledge extraction</li>
+                        <li>Contextual answers</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">➡</div>
+
+                <div class="box">
+                    <h3>📈 Visualization Tools</h3>
+
+                    <ul>
+                        <li>Sales trend graphs</li>
+                        <li>Product comparison</li>
+                        <li>Regional charts</li>
+                        <li>Segmentation plots</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- VECTOR -->
+
+            <div class="row">
+
+                <div class="arrow">⬇</div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>📄 PDF Loader</h3>
+
+                    <p>
+                        Extracts and processes uploaded PDF documents for AI retrieval.
+                    </p>
+                </div>
+
+                <div class="arrow">➡</div>
+
+                <div class="box">
+                    <h3>✂️ Text Chunking</h3>
+
+                    <p>
+                        Splits documents into smaller semantic chunks for embedding.
+                    </p>
+                </div>
+
+                <div class="arrow">➡</div>
+
+                <div class="box">
+                    <h3>🧬 Embedding Model</h3>
+
+                    <p>
+                        Converts text chunks into vector embeddings using
+                        sentence-transformer models.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- VECTOR DB -->
+
+            <div class="row">
+
+                <div class="arrow">⬇</div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>🧠 LanceDB Vector Store</h3>
+
+                    <p>
+                        Stores embeddings for fast semantic similarity search
+                        and document retrieval.
+                    </p>
+                </div>
+
+                <div class="arrow">➡</div>
+
+                <div class="box">
+                    <h3>🔍 Retriever</h3>
+
+                    <p>
+                        Retrieves top relevant chunks based on user query context.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- LLM -->
+
+            <div class="row">
+
+                <div class="arrow">⬇</div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>🧠 Groq LLM</h3>
+
+                    <ul>
+                        <li>Response generation</li>
+                        <li>Business reasoning</li>
+                        <li>Prompt engineering</li>
+                        <li>Context-aware AI</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">➡</div>
+
+                <div class="box">
+                    <h3>💾 Conversation Memory</h3>
+
+                    <p>
+                        Maintains contextual conversation history for follow-up
+                        and multi-turn interactions.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- OUTPUT -->
+
+            <div class="row">
+
+                <div class="arrow">⬇</div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="box">
+                    <h3>✅ Final Response</h3>
+
+                    <ul>
+                        <li>Business insights</li>
+                        <li>Visual reports</li>
+                        <li>PDF answers</li>
+                        <li>Recommendations</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <h2 class="section-title">✨ Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="box">
+                <h3>📚 RAG System</h3>
+
+                <p>
+                    Retrieval-Augmented Generation pipeline using vector search
+                    and LLM-powered response generation.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📊 Business Intelligence</h3>
+
+                <p>
+                    Dynamic business analytics using natural language queries.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📈 Visualization Engine</h3>
+
+                <p>
+                    Automatically generates graphs and business dashboards.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>💾 Memory Integration</h3>
+
+                <p>
+                    Maintains conversational context for intelligent follow-ups.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- TECH STACK -->
+
+        <h2 class="section-title">🛠️ Technology Stack</h2>
+
+        <div class="tech-grid">
+
+            <div class="box">
+                <h3>Frontend</h3>
+
+                <ul>
+                    <li>Streamlit</li>
+                    <li>HTML/CSS</li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>AI Frameworks</h3>
+
+                <ul>
+                    <li>LangChain</li>
+                    <li>Groq LLM</li>
+                    <li>HuggingFace</li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>Data Processing</h3>
+
+                <ul>
+                    <li>Pandas</li>
+                    <li>NumPy</li>
+                    <li>Matplotlib</li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>Vector Database</h3>
+
+                <ul>
+                    <li>LanceDB</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <p>
+                🚀 InsightForge Capstone Project |
+                AI-Powered Business Intelligence Assistant
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
